@@ -1,10 +1,12 @@
 # End-to-End BPMN Process Redesign & Implementation Guide
 
-A process-improvement case study showing **As-Is analysis, root-cause diagnosis, To-Be redesign, BPMN 2.0 modelling, control design and implementation planning**.
+I designed this process redesign to tackle a common operational problem: client onboarding slows down when teams rely on repeated intake, unclear handoffs and unowned exceptions. The guide connects current-state analysis, root-cause diagnosis and BPMN 2.0 redesign to a practical control plan and phased rollout.
 
-## Case study: Client Onboarding & Compliance Workflow
+**Ownership:** Sreejith Sivakumar | Process analysis, redesign, control definition, implementation planning and benefits measurement.
 
-The synthetic organization has a fragmented onboarding process involving Sales, Operations, Compliance and Finance. Handoffs occur through email, ownership is unclear, evidence is requested multiple times and incomplete cases wait in shared inboxes.
+## Client onboarding and compliance workflow
+
+The modelled onboarding process is fragmented, involving Sales, Operations, Compliance and Finance. Handoffs occur through email, ownership is unclear, evidence is requested multiple times and incomplete cases wait in shared inboxes.
 
 ## Business problem
 
@@ -61,20 +63,15 @@ The redesign removes duplicate intake, introduces clear entry criteria, creates 
 
 ## Contents
 
-- `bpmn/as-is-client-onboarding.bpmn` — BPMN 2.0 XML
-- `bpmn/to-be-client-onboarding.bpmn` — BPMN 2.0 XML
-- `docs/root-cause-analysis.md` — 5 Whys and cause categories
-- `docs/control-plan.md` — controls, KPIs and ownership
-- `docs/implementation-roadmap.md` — phased rollout plan
-- `docs/measurement-plan.md` — baseline and post-change metrics
+- `bpmn/as-is-client-onboarding.bpmn`: BPMN 2.0 XML
+- `bpmn/to-be-client-onboarding.bpmn`: BPMN 2.0 XML
+- `docs/root-cause-analysis.md`: 5 Whys and cause categories
+- `docs/control-plan.md`: controls, KPIs and ownership
+- `docs/implementation-roadmap.md`: phased rollout plan
+- `docs/measurement-plan.md`: baseline and post-change metrics
 
-## What this demonstrates
+## Delivery value
 
-- BPMN 2.0 modelling
-- As-Is / To-Be analysis
-- handoff and bottleneck identification
-- root-cause analysis
-- process controls
-- automation opportunity identification
-- change implementation planning
-- business-oriented measurement
+- A clear process map teams can use to agree on responsibilities and handoffs.
+- A redesigned intake and exception path that reduces avoidable rework.
+- Defined controls and a rollout plan that connect process changes to measurable outcomes.
