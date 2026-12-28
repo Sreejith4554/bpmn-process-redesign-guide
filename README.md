@@ -1,5 +1,7 @@
 # End-to-End BPMN Process Redesign & Implementation Guide
 
+![Project overview: BPMN Process Redesign](assets/project-banner.svg)
+
 I designed this process redesign to tackle a common operational problem: client onboarding slows down when teams rely on repeated intake, unclear handoffs and unowned exceptions. The guide connects current-state analysis, root-cause diagnosis and BPMN 2.0 redesign to a practical control plan and phased rollout.
 
 **Ownership:** Sreejith Sivakumar | Process analysis, redesign, control definition, implementation planning and benefits measurement.
@@ -44,6 +46,7 @@ mindmap
 flowchart LR
     A[Client data captured once] --> B{Required fields complete?}
     B -- No --> C[Return to relationship owner]
+    C --> A
     B -- Yes --> D[Automated screening + case creation]
     D --> E{Exception?}
     E -- No --> F[Compliance review]
@@ -56,6 +59,16 @@ flowchart LR
     J --> K[Operational handover]
     K --> L[Onboarding complete]
 ```
+
+## Validate the process controls
+
+The target model returns incomplete data to intake and sends remediated evidence back to compliance. Neither exception path bypasses approval.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+These structural checks validate flow references and confirm the two correction loops. The BPMN models are non-executable and are not certified against a BPMN engine.
 
 ## Improvement hypothesis
 
