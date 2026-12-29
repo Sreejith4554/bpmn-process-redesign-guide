@@ -88,3 +88,12 @@ The redesign removes duplicate intake, introduces clear entry criteria, creates 
 - A clear process map teams can use to agree on responsibilities and handoffs.
 - A redesigned intake and exception path that reduces avoidable rework.
 - Defined controls and a rollout plan that connect process changes to measurable outcomes.
+
+
+## Model diagram exports
+
+The SVGs are generated directly from the non-executable BPMN models and their explicit diagram-interchange layout. [Current state](diagrams/as-is-client-onboarding.svg) · [Target state](diagrams/to-be-client-onboarding.svg). Both models have BPMN DI shapes and edge waypoints for compatible modelling tools. Reproduce exports with `python scripts/export_diagrams.py` from the repository root and validate references, node overlap, edge endpoints and reproducibility with `python -m unittest discover -s tests -v`. This is a structural, not certified execution-engine, check. Related issue #1.
+
+![Current state BPMN export](diagrams/as-is-client-onboarding.svg)
+
+![Target state BPMN export](diagrams/to-be-client-onboarding.svg)
