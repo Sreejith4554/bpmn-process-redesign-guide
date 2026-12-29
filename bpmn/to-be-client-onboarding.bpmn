@@ -1,33 +1,206 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_ToBe" targetNamespace="https://portfolio.example/bpmn">
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_ToBe" targetNamespace="https://portfolio.example/bpmn">
   <process id="ClientOnboarding_ToBe" name="Client Onboarding - To Be" isExecutable="false">
-    <startEvent id="Start" name="Client onboarding request"><outgoing>F1</outgoing></startEvent>
-    <task id="Capture" name="Capture client data once"><incoming>F1</incoming><outgoing>F2</outgoing></task>
-    <exclusiveGateway id="Complete" name="Mandatory data complete?"><incoming>F2</incoming><outgoing>F3</outgoing><outgoing>F4</outgoing></exclusiveGateway>
-    <task id="Return" name="Return incomplete case to relationship owner"><incoming>F4</incoming><outgoing>F5</outgoing></task>
-    <serviceTask id="Screen" name="Automated screening and case creation"><incoming>F3</incoming><incoming>F5</incoming><outgoing>F6</outgoing></serviceTask>
-    <exclusiveGateway id="Exception" name="Specialist exception?"><incoming>F6</incoming><outgoing>F7</outgoing><outgoing>F8</outgoing></exclusiveGateway>
-    <task id="Specialist" name="Resolve specialist exception"><incoming>F8</incoming><outgoing>F9</outgoing></task>
-    <task id="Compliance" name="Compliance decision"><incoming>F7</incoming><incoming>F9</incoming><outgoing>F10</outgoing></task>
-    <exclusiveGateway id="Approved" name="Approved?"><incoming>F10</incoming><outgoing>F11</outgoing><outgoing>F12</outgoing></exclusiveGateway>
-    <task id="Remediate" name="Request targeted remediation"><incoming>F12</incoming><outgoing>F13</outgoing></task>
-    <task id="Finance" name="Finance setup"><incoming>F11</incoming><incoming>F13</incoming><outgoing>F14</outgoing></task>
-    <task id="Handover" name="Operational handover"><incoming>F14</incoming><outgoing>F15</outgoing></task>
-    <endEvent id="End" name="Onboarding complete"><incoming>F15</incoming></endEvent>
-    <sequenceFlow id="F1" sourceRef="Start" targetRef="Capture"/>
-    <sequenceFlow id="F2" sourceRef="Capture" targetRef="Complete"/>
-    <sequenceFlow id="F3" name="Yes" sourceRef="Complete" targetRef="Screen"/>
-    <sequenceFlow id="F4" name="No" sourceRef="Complete" targetRef="Return"/>
-    <sequenceFlow id="F5" sourceRef="Return" targetRef="Screen"/>
-    <sequenceFlow id="F6" sourceRef="Screen" targetRef="Exception"/>
-    <sequenceFlow id="F7" name="No" sourceRef="Exception" targetRef="Compliance"/>
-    <sequenceFlow id="F8" name="Yes" sourceRef="Exception" targetRef="Specialist"/>
-    <sequenceFlow id="F9" sourceRef="Specialist" targetRef="Compliance"/>
-    <sequenceFlow id="F10" sourceRef="Compliance" targetRef="Approved"/>
-    <sequenceFlow id="F11" name="Yes" sourceRef="Approved" targetRef="Finance"/>
-    <sequenceFlow id="F12" name="No" sourceRef="Approved" targetRef="Remediate"/>
-    <sequenceFlow id="F13" sourceRef="Remediate" targetRef="Finance"/>
-    <sequenceFlow id="F14" sourceRef="Finance" targetRef="Handover"/>
-    <sequenceFlow id="F15" sourceRef="Handover" targetRef="End"/>
+    <startEvent id="Start" name="Client onboarding request">
+      <outgoing>F1</outgoing>
+    </startEvent>
+    <task id="Capture" name="Capture client data once">
+      <incoming>F1</incoming>
+      <incoming>F5</incoming>
+      <outgoing>F2</outgoing>
+    </task>
+    <exclusiveGateway id="Complete" name="Mandatory data complete?">
+      <incoming>F2</incoming>
+      <outgoing>F3</outgoing>
+      <outgoing>F4</outgoing>
+    </exclusiveGateway>
+    <task id="Return" name="Return incomplete case to relationship owner">
+      <incoming>F4</incoming>
+      <outgoing>F5</outgoing>
+    </task>
+    <serviceTask id="Screen" name="Automated screening and case creation">
+      <incoming>F3</incoming>
+      <outgoing>F6</outgoing>
+    </serviceTask>
+    <exclusiveGateway id="Exception" name="Specialist exception?">
+      <incoming>F6</incoming>
+      <outgoing>F7</outgoing>
+      <outgoing>F8</outgoing>
+    </exclusiveGateway>
+    <task id="Specialist" name="Resolve specialist exception">
+      <incoming>F8</incoming>
+      <outgoing>F9</outgoing>
+    </task>
+    <task id="Compliance" name="Compliance decision">
+      <incoming>F7</incoming>
+      <incoming>F9</incoming>
+      <incoming>F13</incoming>
+      <outgoing>F10</outgoing>
+    </task>
+    <exclusiveGateway id="Approved" name="Approved?">
+      <incoming>F10</incoming>
+      <outgoing>F11</outgoing>
+      <outgoing>F12</outgoing>
+    </exclusiveGateway>
+    <task id="Remediate" name="Request targeted remediation">
+      <incoming>F12</incoming>
+      <outgoing>F13</outgoing>
+    </task>
+    <task id="Finance" name="Finance setup">
+      <incoming>F11</incoming>
+      <outgoing>F14</outgoing>
+    </task>
+    <task id="Handover" name="Operational handover">
+      <incoming>F14</incoming>
+      <outgoing>F15</outgoing>
+    </task>
+    <endEvent id="End" name="Onboarding complete">
+      <incoming>F15</incoming>
+    </endEvent>
+    <sequenceFlow id="F1" sourceRef="Start" targetRef="Capture" />
+    <sequenceFlow id="F2" sourceRef="Capture" targetRef="Complete" />
+    <sequenceFlow id="F3" name="Yes" sourceRef="Complete" targetRef="Screen" />
+    <sequenceFlow id="F4" name="No" sourceRef="Complete" targetRef="Return" />
+    <sequenceFlow id="F5" sourceRef="Return" targetRef="Capture" />
+    <sequenceFlow id="F6" sourceRef="Screen" targetRef="Exception" />
+    <sequenceFlow id="F7" name="No" sourceRef="Exception" targetRef="Compliance" />
+    <sequenceFlow id="F8" name="Yes" sourceRef="Exception" targetRef="Specialist" />
+    <sequenceFlow id="F9" sourceRef="Specialist" targetRef="Compliance" />
+    <sequenceFlow id="F10" sourceRef="Compliance" targetRef="Approved" />
+    <sequenceFlow id="F11" name="Yes" sourceRef="Approved" targetRef="Finance" />
+    <sequenceFlow id="F12" name="No" sourceRef="Approved" targetRef="Remediate" />
+    <sequenceFlow id="F13" sourceRef="Remediate" targetRef="Compliance" />
+    <sequenceFlow id="F14" sourceRef="Finance" targetRef="Handover" />
+    <sequenceFlow id="F15" sourceRef="Handover" targetRef="End" />
   </process>
+  <bpmndi:BPMNDiagram id="ClientOnboarding_ToBe_Diagram">
+    <bpmndi:BPMNPlane id="ClientOnboarding_ToBe_Plane" bpmnElement="ClientOnboarding_ToBe">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="42" y="180" width="48" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Capture_di" bpmnElement="Capture">
+        <dc:Bounds x="132" y="160" width="158" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Complete_di" bpmnElement="Complete" isMarkerVisible="true">
+        <dc:Bounds x="328" y="177" width="56" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Return_di" bpmnElement="Return">
+        <dc:Bounds x="300" y="333" width="178" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Screen_di" bpmnElement="Screen">
+        <dc:Bounds x="431" y="160" width="160" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Exception_di" bpmnElement="Exception" isMarkerVisible="true">
+        <dc:Bounds x="635" y="177" width="56" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Specialist_di" bpmnElement="Specialist">
+        <dc:Bounds x="690" y="333" width="160" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Compliance_di" bpmnElement="Compliance">
+        <dc:Bounds x="837" y="160" width="170" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Approved_di" bpmnElement="Approved" isMarkerVisible="true">
+        <dc:Bounds x="1043" y="177" width="56" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Remediate_di" bpmnElement="Remediate">
+        <dc:Bounds x="1010" y="333" width="172" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Finance_di" bpmnElement="Finance">
+        <dc:Bounds x="1140" y="160" width="160" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Handover_di" bpmnElement="Handover">
+        <dc:Bounds x="1340" y="160" width="165" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="1570" y="180" width="48" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="90" y="204" />
+        <di:waypoint x="132" y="204" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="290" y="205" />
+        <di:waypoint x="328" y="205" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="384" y="205" />
+        <di:waypoint x="431" y="205" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="389" y="178" width="28" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="356" y="233" />
+        <di:waypoint x="356" y="309" />
+        <di:waypoint x="389" y="309" />
+        <di:waypoint x="389" y="333" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="356" y="277" width="28" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="300" y="375" />
+        <di:waypoint x="211" y="375" />
+        <di:waypoint x="211" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="591" y="205" />
+        <di:waypoint x="635" y="205" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="691" y="205" />
+        <di:waypoint x="837" y="205" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="739" y="178" width="28" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="663" y="233" />
+        <di:waypoint x="663" y="310" />
+        <di:waypoint x="770" y="310" />
+        <di:waypoint x="770" y="333" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="661" y="276" width="28" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="850" y="375" />
+        <di:waypoint x="875" y="375" />
+        <di:waypoint x="875" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="1007" y="205" />
+        <di:waypoint x="1043" y="205" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1099" y="205" />
+        <di:waypoint x="1140" y="205" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1106" y="178" width="28" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="1071" y="233" />
+        <di:waypoint x="1071" y="308" />
+        <di:waypoint x="1096" y="308" />
+        <di:waypoint x="1096" y="333" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1069" y="276" width="28" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13">
+        <di:waypoint x="1010" y="375" />
+        <di:waypoint x="969" y="375" />
+        <di:waypoint x="969" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="1300" y="205" />
+        <di:waypoint x="1340" y="205" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="1505" y="205" />
+        <di:waypoint x="1570" y="205" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
 </definitions>
